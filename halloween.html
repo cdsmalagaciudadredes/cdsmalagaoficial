@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALLOWEEN PARTY 2027 EN MALAGA — SIGN VIBES EVENTS SPAIN</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;800&family=Oswald:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#121212',
+            surface: '#1A1A1F',
+            foam: '#FFF8E7',
+            neonOrange: '#FF5500',
+          },
+          fontFamily: {
+            display: ['"Bebas Neue"', '"Oswald"', 'sans-serif'],
+            sans: ['"Montserrat"', '"Poppins"', 'sans-serif'],
+          },
+          boxShadow: {
+            neonOrange: '0 0 18px rgba(255, 85, 0, 0.55), 0 0 36px rgba(255, 85, 0, 0.25)',
+            neonOrangeSoft: '0 0 12px rgba(255, 85, 0, 0.35), 0 0 24px rgba(255, 85, 0, 0.15)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #121212;
+      color: #FFF8E7;
+      font-family: 'Montserrat', 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+    .neon-text-orange {
+      text-shadow: 0 0 10px rgba(255, 85, 0, 0.75), 0 0 24px rgba(255, 85, 0, 0.45);
+    }
+    .lang-pill-active {
+      background: linear-gradient(135deg, #FF5500 0%, #ff7722 100%);
+      color: #121212;
+      box-shadow: 0 0 16px rgba(255, 85, 0, 0.8), 0 0 30px rgba(255, 85, 0, 0.4);
+      font-weight: 800;
+    }
+    .bg-grid-halloween {
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(255, 85, 0, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 82% 22%, rgba(255, 85, 0, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(255, 85, 0, 0.08) 0%, transparent 50%);
+    }
+    .logo-neon-frame {
+      border-radius: 9999px;
+      background-color: #1A1A1A;
+      border: 1.5px solid rgba(255, 85, 0, 0.75);
+      box-shadow:
+        0 0 14px rgba(255, 85, 0, 0.55),
+        0 0 28px rgba(255, 85, 0, 0.25);
+    }
+    .logo-neon-frame-hero {
+      border-radius: 9999px;
+      background-color: #1A1A1A;
+      border: 2px solid rgba(255, 85, 0, 0.85);
+      box-shadow:
+        0 0 22px rgba(255, 85, 0, 0.65),
+        0 0 46px rgba(255, 85, 0, 0.32);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-charcoal text-foam bg-grid-halloween min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-charcoal/90 border-b border-neonOrange/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 overflow-hidden shrink-0 logo-neon-frame flex items-center justify-center">
+          <img
+            src="logo-sign-vibes_2.jpg"
+            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='logo-sign-vibes.jpg';}"
+            alt="SIGN VIBES EVENTS SPAIN"
+            class="w-full h-full object-contain scale-[1.22]"
+          />
+        </div>
+        <div class="leading-tight">
+          <span class="block font-display text-2xl sm:text-3xl tracking-wider text-foam group-hover:text-neonOrange transition">SIGN VIBES</span>
+          <span class="block text-[10px] sm:text-xs tracking-[0.28em] text-foam/70 uppercase">EVENTS SPAIN</span>
+        </div>
+      </a>
+
+      <!-- SELECTOR BILINGÜE NEÓN NARANJA -->
+      <div class="flex items-center gap-2 bg-surface/90 p-1.5 rounded-full border border-neonOrange/50 shadow-neonOrange">
+        <button
+          id="btn-lang-es"
+          onclick="setLanguage('es')"
+          class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 lang-pill-active"
+          aria-label="Cambiar idioma a Español"
+        >
+          ES · Español
+        </button>
+        <button
+          id="btn-lang-en"
+          onclick="setLanguage('en')"
+          class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm tracking-wider uppercase text-foam/80 hover:text-foam transition-all duration-300"
+          aria-label="Switch language to English"
+        >
+          EN · English
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main id="top" class="flex-1">
+    <section class="relative pt-12 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto text-center">
+        <div class="flex justify-center mb-7">
+          <div class="w-44 h-44 sm:w-52 sm:h-52 overflow-hidden logo-neon-frame-hero animate-float flex items-center justify-center">
+            <img
+              src="logo-sign-vibes_2.jpg"
+              onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='logo-sign-vibes.jpg';}"
+              alt="SIGN VIBES EVENTS SPAIN"
+              class="w-full h-full object-contain scale-[1.22]"
+            />
+          </div>
+        </div>
+
+        <p data-i18n="heroBadge" class="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-[0.22em] uppercase bg-neonOrange/15 text-neonOrange border border-neonOrange/60 shadow-neonOrangeSoft mb-5">
+          SIGN VIBES EVENTS SPAIN PRESENTA
+        </p>
+
+        <h1 class="font-display text-5xl sm:text-7xl md:text-8xl tracking-wide leading-none text-foam mb-2">
+          HALLOWEEN PARTY 2027
+          <span id="hero-city-subtitle" class="block text-neonOrange neon-text-orange mt-1">EN MALAGA</span>
+        </h1>
+
+        <p data-i18n="heroTagline" class="max-w-2xl mx-auto text-sm sm:text-lg text-foam/80 mt-5 mb-9 font-medium">
+          12 horas de música, ambiente terrorífico, concurso de disfraces con premios en vuelos y entradas gratis en el corazón de Málaga.
+        </p>
+
+        <!-- CUENTA ATRÁS EN TIEMPO REAL -->
+        <div class="max-w-3xl mx-auto mb-10">
+          <p data-i18n="countdownTitle" class="text-xs uppercase tracking-[0.25em] text-foam/65 mb-3 font-semibold">
+            CUENTA ATRÁS PARA EL INICIO · 30 OCTUBRE 2027 · 18:00H
+          </p>
+          <div class="grid grid-cols-4 gap-2.5 sm:gap-5">
+            <div class="bg-surface/90 border border-neonOrange/50 rounded-2xl p-3 sm:p-5 shadow-neonOrange">
+              <span id="cd-days" class="block font-display text-3xl sm:text-5xl text-neonOrange">000</span>
+              <span data-i18n="cdDays" class="text-[11px] sm:text-xs uppercase tracking-widest text-foam/70">Días</span>
+            </div>
+            <div class="bg-surface/90 border border-neonOrange/35 rounded-2xl p-3 sm:p-5 shadow-neonOrangeSoft">
+              <span id="cd-hours" class="block font-display text-3xl sm:text-5xl text-foam">00</span>
+              <span data-i18n="cdHours" class="text-[11px] sm:text-xs uppercase tracking-widest text-foam/70">Horas</span>
+            </div>
+            <div class="bg-surface/90 border border-neonOrange/50 rounded-2xl p-3 sm:p-5 shadow-neonOrange">
+              <span id="cd-mins" class="block font-display text-3xl sm:text-5xl text-neonOrange">00</span>
+              <span data-i18n="cdMins" class="text-[11px] sm:text-xs uppercase tracking-widest text-foam/70">Minutos</span>
+            </div>
+            <div class="bg-surface/90 border border-neonOrange/35 rounded-2xl p-3 sm:p-5 shadow-neonOrangeSoft">
+              <span id="cd-secs" class="block font-display text-3xl sm:text-5xl text-foam">00</span>
+              <span data-i18n="cdSecs" class="text-[11px] sm:text-xs uppercase tracking-widest text-foam/70">Segundos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#tickets" data-i18n="heroCtaPrimary" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-neonOrange text-charcoal font-extrabold uppercase tracking-wider text-sm sm:text-base shadow-neonOrange hover:brightness-110 transition">
+            Conseguir Entrada Ahora
+          </a>
+          <a href="#contest" data-i18n="heroCtaSecondary" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-surface border border-neonOrange/60 text-foam font-bold uppercase tracking-wider text-sm sm:text-base hover:bg-neonOrange/15 hover:shadow-neonOrangeSoft transition">
+            Ver Concurso de Disfraces
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 BLOQUES HORIZONTALES DE INFORMACIÓN DEL EVENTO -->
+    <section id="info" class="py-12 px-4 sm:px-6 lg:px-8 border-t border-neonOrange/20 bg-surface/40">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-surface border border-neonOrange/30 hover:border-neonOrange hover:shadow-neonOrangeSoft rounded-2xl p-6 transition">
+            <div class="w-12 h-12 rounded-xl bg-neonOrange/15 border border-neonOrange/50 flex items-center justify-center text-neonOrange text-2xl mb-4">
+              🗓️
+            </div>
+            <h2 data-i18n="info1Title" class="font-display text-2xl tracking-wide text-neonOrange mb-2">FECHA Y HORARIO</h2>
+            <p data-i18n="info1Desc" class="text-sm text-foam/85 leading-relaxed">
+              Desde el 30 de octubre de 2027 a las 18:00h hasta el 31 de octubre de 2027 a las 06:00h. Una noche completa sin descanso.
+            </p>
+          </div>
+
+          <div class="bg-surface border border-neonOrange/30 hover:border-neonOrange hover:shadow-neonOrangeSoft rounded-2xl p-6 transition">
+            <div class="w-12 h-12 rounded-xl bg-neonOrange/15 border border-neonOrange/50 flex items-center justify-center text-neonOrange text-2xl mb-4">
+              📍
+            </div>
+            <h2 data-i18n="info2Title" class="font-display text-2xl tracking-wide text-neonOrange mb-2">UBICACIÓN OFICIAL</h2>
+            <p class="text-sm text-foam/85 leading-relaxed mb-3">
+              C. Atajate, 17, Cruz de Humilladero, 29006 Málaga
+            </p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=C.+Atajate,+17,+Cruz+de+Humilladero,+29006+M%C3%A1laga"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="info2MapBtn"
+              class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neonOrange hover:underline"
+            >
+              Abrir en Google Maps ↗
+            </a>
+          </div>
+
+          <div class="bg-surface border border-neonOrange/30 hover:border-neonOrange hover:shadow-neonOrangeSoft rounded-2xl p-6 transition">
+            <div class="w-12 h-12 rounded-xl bg-neonOrange/15 border border-neonOrange/50 flex items-center justify-center text-neonOrange text-2xl mb-4">
+              🎭
+            </div>
+            <h2 data-i18n="info3Title" class="font-display text-2xl tracking-wide text-neonOrange mb-2">DRESS CODE Y ACCESO</h2>
+            <p data-i18n="info3Desc" class="text-sm text-foam/85 leading-relaxed">
+              Disfraz obligatorio o caracterización temática de Halloween.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCURSO MEJOR DISFRAZ -->
+    <section id="contest" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-neonOrange/20">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <span data-i18n="contestBadge" class="text-xs font-bold uppercase tracking-[0.25em] text-neonOrange">PREMIOS OFICIALES</span>
+          <h2 data-i18n="contestTitle" class="font-display text-4xl sm:text-6xl tracking-wide text-foam mt-1">CONCURSO MEJOR DISFRAZ</h2>
+          <p data-i18n="contestSub" class="text-sm sm:text-base text-foam/75 max-w-xl mx-auto mt-2">
+            Participación incluida automáticamente con tu entrada. Sorprende al jurado y llévate uno de nuestros tres premios principales.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div class="order-2 md:order-1 bg-surface border border-neonOrange/45 rounded-2xl p-6 flex flex-col justify-between shadow-neonOrangeSoft">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-3xl">🥈</span>
+                <span data-i18n="prize2Rank" class="font-display text-2xl text-neonOrange tracking-wider">2º PREMIO</span>
+              </div>
+              <p data-i18n="prize2Text" class="text-sm text-foam/90 leading-relaxed font-normal">
+                Vale de hasta 50€ máximo en vuelos, entrada gratis para el próximo evento de Sign Vibes Events Spain y mención especial oficial en redes sociales.
+              </p>
+            </div>
+          </div>
+
+          <div class="order-1 md:order-2 bg-gradient-to-b from-surface to-[#231712] border-2 border-neonOrange rounded-2xl p-7 shadow-neonOrange flex flex-col justify-between md:-translate-y-3">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-4xl">🏆</span>
+                <span data-i18n="prize1Rank" class="font-display text-3xl text-neonOrange neon-text-orange tracking-wider">1º PREMIO</span>
+              </div>
+              <p data-i18n="prize1Text" class="text-sm sm:text-base text-foam leading-relaxed font-normal">
+                Vale de hasta 100€ máximo en vuelos, entrada gratis para el próximo evento de Sign Vibes Events Spain y mención destacada oficial como ganador del certamen.
+              </p>
+            </div>
+          </div>
+
+          <div class="order-3 bg-surface border border-neonOrange/25 rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-3xl">🥉</span>
+                <span data-i18n="prize3Rank" class="font-display text-2xl text-foam/90 tracking-wider">3º PREMIO</span>
+              </div>
+              <p data-i18n="prize3Text" class="text-sm text-foam/90 leading-relaxed font-normal">
+                Entrada gratis para el próximo evento de Sign Vibes Events Spain y mención especial oficial en nuestras plataformas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAQUILLA SECUENCIAL POR TRAMOS + VALIDACIÓN DE EDAD + PDF + QR -->
+    <section id="tickets" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-neonOrange/20 bg-surface/30">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+          <span data-i18n="ticketsBadge" class="text-xs font-bold uppercase tracking-[0.25em] text-neonOrange">AFORO LIMITADO · 300 PERSONAS</span>
+          <h2 data-i18n="ticketsTitle" class="font-display text-4xl sm:text-6xl tracking-wide text-foam mt-1">ENTRADAS POR TRAMOS</h2>
+          <p data-i18n="ticketsSub" class="text-sm text-foam/75 max-w-2xl mx-auto mt-2">
+            Todas las entradas incluyen 1 cubata gratis y participación directa en el Concurso de Disfraces. Los tramos se desbloquean secuencialmente al agotarse el anterior.
+          </p>
+        </div>
+
+        <!-- SIMULADOR DE ESTADO DE AFORO -->
+        <div class="max-w-xl mx-auto mb-8 bg-surface/90 border border-neonOrange/25 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-xs text-foam/80">
+            <span data-i18n="simLabel" class="uppercase tracking-wider text-foam/60 block">Entradas vendidas actualmente:</span>
+            <span class="font-display text-2xl text-neonOrange"><span id="sold-count">42</span> / 300</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="simulateSales(99)" data-i18n="simBtn1" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-neonOrange hover:text-charcoal text-xs font-bold transition">
+              Simular Tramo 1 Agotado
+            </button>
+            <button onclick="simulateSales(199)" data-i18n="simBtn2" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-neonOrange hover:text-charcoal text-xs font-bold transition">
+              Simular Tramo 2 Agotado
+            </button>
+            <button onclick="simulateSales(42)" data-i18n="simReset" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/20 text-xs transition">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- TARJETAS DE LOS 3 TRAMOS -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <div id="tier-card-1" class="rounded-2xl p-6 border-2 border-neonOrange bg-surface shadow-neonOrange transition">
+            <div class="flex items-center justify-between mb-2">
+              <span data-i18n="tier1Name" class="font-display text-2xl tracking-wider text-foam">TRAMO 1 · PROMO</span>
+              <span id="tier-status-1" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-neonOrange text-charcoal">DISPONIBLE</span>
+            </div>
+            <p data-i18n="tier1Cap" class="text-xs text-foam/65 mb-4">Entradas 1 a 99</p>
+            <div class="font-display text-5xl text-neonOrange mb-4">30€</div>
+            <ul class="text-xs text-foam/85 space-y-2">
+              <li data-i18n="tierInclude1">✓ Acceso completo (18:00h - 06:00h)</li>
+              <li data-i18n="tierInclude2">✓ 1 cubata gratis incluido</li>
+              <li data-i18n="tierInclude3">✓ Inscripción al Concurso de Disfraces</li>
+            </ul>
+          </div>
+
+          <div id="tier-card-2" class="rounded-2xl p-6 border border-white/10 bg-surface/60 opacity-65 transition">
+            <div class="flex items-center justify-between mb-2">
+              <span data-i18n="tier2Name" class="font-display text-2xl tracking-wider text-foam">TRAMO 2 · GENERAL</span>
+              <span id="tier-status-2" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-white/10 text-foam/70">BLOQUEADO</span>
+            </div>
+            <p data-i18n="tier2Cap" class="text-xs text-foam/65 mb-4">Entradas 100 a 199</p>
+            <div class="font-display text-5xl text-foam mb-4">35€</div>
+            <ul class="text-xs text-foam/85 space-y-2">
+              <li data-i18n="tierInclude1">✓ Acceso completo (18:00h - 06:00h)</li>
+              <li data-i18n="tierInclude2">✓ 1 cubata gratis incluido</li>
+              <li data-i18n="tierInclude3">✓ Inscripción al Concurso de Disfraces</li>
+            </ul>
+          </div>
+
+          <div id="tier-card-3" class="rounded-2xl p-6 border border-white/10 bg-surface/60 opacity-65 transition">
+            <div class="flex items-center justify-between mb-2">
+              <span data-i18n="tier3Name" class="font-display text-2xl tracking-wider text-foam">TRAMO 3 · ÚLTIMAS</span>
+              <span id="tier-status-3" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-white/10 text-foam/70">BLOQUEADO</span>
+            </div>
+            <p data-i18n="tier3Cap" class="text-xs text-foam/65 mb-4">Entradas 200 a 300</p>
+            <div class="font-display text-5xl text-foam mb-4">40€</div>
+            <ul class="text-xs text-foam/85 space-y-2">
+              <li data-i18n="tierInclude1">✓ Acceso completo (18:00h - 06:00h)</li>
+              <li data-i18n="tierInclude2">✓ 1 cubata gratis incluido</li>
+              <li data-i18n="tierInclude3">✓ Inscripción al Concurso de Disfraces</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- FORMULARIO DE RESERVA Y VALIDACIÓN DE EDAD -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <form id="ticket-form" onsubmit="handleTicketSubmit(event)" class="lg:col-span-7 bg-surface border border-neonOrange/30 rounded-2xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <h3 data-i18n="formTitle" class="font-display text-3xl tracking-wide text-foam">RESERVA TU ENTRADA</h3>
+                <p data-i18n="formSub" class="text-xs text-foam/65">Tramo activo automático según disponibilidad real</p>
+              </div>
+              <div class="text-right">
+                <span data-i18n="formActivePriceLabel" class="block text-[11px] uppercase text-foam/60">Precio activo</span>
+                <span id="active-price-badge" class="font-display text-3xl text-neonOrange">30€</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label data-i18n="labelName" class="block text-xs font-semibold uppercase tracking-wider text-foam/80 mb-1.5">Nombre y Apellidos *</label>
+                <input type="text" id="inp-name" required placeholder="Ej. Laura García" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-foam text-sm focus:outline-none focus:border-neonOrange" />
+              </div>
+              <div>
+                <label data-i18n="labelDni" class="block text-xs font-semibold uppercase tracking-wider text-foam/80 mb-1.5">DNI / NIE / Pasaporte *</label>
+                <input type="text" id="inp-dni" required placeholder="12345678X" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-foam text-sm focus:outline-none focus:border-neonOrange" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label data-i18n="labelEmail" class="block text-xs font-semibold uppercase tracking-wider text-foam/80 mb-1.5">Correo Electrónico *</label>
+                <input type="email" id="inp-email" required placeholder="tu@email.com" class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-foam text-sm focus:outline-none focus:border-neonOrange" />
+              </div>
+              <div>
+                <label data-i18n="labelDob" class="block text-xs font-semibold uppercase tracking-wider text-foam/80 mb-1.5">Fecha de Nacimiento *</label>
+                <input type="date" id="inp-dob" onchange="evaluateAge()" required class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/15 text-foam text-sm focus:outline-none focus:border-neonOrange" />
+              </div>
+            </div>
+
+            <!-- ALERTA DE VALIDACIÓN DE EDAD -->
+            <div id="age-feedback" class="hidden rounded-xl p-4 text-xs leading-relaxed"></div>
+
+            <!-- CAMPOS EXTRA PARA MENORES DE 16-17 AÑOS + DESCARGA PDF BILINGÜE -->
+            <div id="minor-guardian-box" class="hidden space-y-4 bg-charcoal/85 border border-neonOrange/50 rounded-xl p-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3">
+                <p data-i18n="minorNotice" class="text-xs text-foam/90 leading-relaxed">
+                  Asistente de 16 o 17 años: es obligatorio indicar el nombre y DNI/NIE del padre, madre o tutor legal y descargar la autorización oficial en PDF para presentarla firmada en puerta junto con copia del documento del tutor.
+                </p>
+                <button
+                  type="button"
+                  onclick="downloadParentalPDF()"
+                  data-i18n="btnDownloadPdf"
+                  class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-neonOrange/20 hover:bg-neonOrange hover:text-charcoal border border-neonOrange text-neonOrange text-xs font-extrabold uppercase tracking-wider transition shadow-neonOrangeSoft"
+                >
+                  📄 Descargar Autorización PDF
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label data-i18n="labelGuardianName" class="block text-xs font-semibold uppercase tracking-wider text-foam/80 mb-1">Nombre completo del Tutor *</label>
+                  <input type="text" id="inp-guardian-name" class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-white/15 text-foam text-sm focus:outline-none focus:border-neonOrange" />
+                </div>
+                <div>
+                  <label data-i18n="labelGuardianDni" class="block text-xs font-semibold uppercase tracking-wider text-foam/80 mb-1">DNI / NIE del Tutor *</label>
+                  <input type="text" id="inp-guardian-dni" class="w-full px-3.5 py-2.5 rounded-lg bg-surface border border-white/15 text-foam text-sm focus:outline-none focus:border-neonOrange" />
+                </div>
+              </div>
+              <label class="flex items-start gap-2.5 text-xs text-foam/85 cursor-pointer">
+                <input type="checkbox" id="chk-guardian" class="mt-0.5 accent-neonOrange" />
+                <span data-i18n="chkGuardianText">Confirmo que el tutor legal autoriza la asistencia y presentará su DNI/NIE junto a la autorización firmada en el acceso.</span>
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              id="btn-submit-ticket"
+              data-i18n="btnSubmit"
+              class="w-full py-4 rounded-xl bg-neonOrange text-charcoal font-extrabold uppercase tracking-wider text-sm shadow-neonOrange hover:brightness-110 transition disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Generar Pase Digital y Código QR
+            </button>
+          </form>
+
+          <!-- VISTA PREVIA DEL PASE DIGITAL QR -->
+          <div class="lg:col-span-5 bg-surface border border-neonOrange/50 rounded-2xl p-6 sm:p-8 shadow-neonOrange">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 overflow-hidden shrink-0 logo-neon-frame flex items-center justify-center">
+                  <img
+                    src="logo-sign-vibes_2.jpg"
+                    onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='logo-sign-vibes.jpg';}"
+                    alt="SIGN VIBES EVENTS SPAIN"
+                    class="w-full h-full object-contain scale-[1.22]"
+                  />
+                </div>
+                <div>
+                  <span class="block font-display text-xl tracking-wider text-foam">HALLOWEEN PARTY 2027</span>
+                  <span id="ticket-city-label" class="block text-xs font-bold tracking-widest text-neonOrange">EN MALAGA</span>
+                </div>
+              </div>
+              <span id="ticket-tier-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-neonOrange text-charcoal">30€</span>
+            </div>
+
+            <div class="space-y-2.5 text-xs text-foam/85 mb-6">
+              <div class="flex justify-between">
+                <span data-i18n="tkHolderLabel" class="text-foam/55 uppercase">Asistente:</span>
+                <span id="tk-holder" class="font-bold text-foam">—</span>
+              </div>
+              <div class="flex justify-between">
+                <span data-i18n="tkDniLabel" class="text-foam/55 uppercase">Documento:</span>
+                <span id="tk-dni" class="font-semibold">—</span>
+              </div>
+              <div class="flex justify-between">
+                <span data-i18n="tkDateLabel" class="text-foam/55 uppercase">Fecha:</span>
+                <span class="font-semibold">30/10/2027 · 18:00h - 06:00h</span>
+              </div>
+              <div class="flex justify-between">
+                <span data-i18n="tkPerkLabel" class="text-foam/55 uppercase">Incluye:</span>
+                <span data-i18n="tkPerkVal" class="font-semibold text-neonOrange">1 Cubata Gratis + Concurso</span>
+              </div>
+            </div>
+
+            <div class="bg-charcoal border border-neonOrange/40 rounded-xl p-4 flex flex-col items-center justify-center min-h-[190px]">
+              <div id="qrcode-container" class="p-2 rounded-lg"></div>
+              <p id="qr-placeholder-text" data-i18n="qrPlaceholder" class="text-foam/65 text-xs text-center font-medium px-4">
+                Completa el formulario para generar tu código QR único de acceso.
+              </p>
+            </div>
+
+            <p id="tk-code-id" class="text-center font-mono text-[11px] text-foam/50 mt-3 tracking-widest">
+              SV-2027-MLG-PENDING
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER CON LOGO OFICIAL DE INSTAGRAM -->
+  <footer class="border-t border-neonOrange/20 bg-charcoal py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 overflow-hidden shrink-0 logo-neon-frame flex items-center justify-center">
+          <img
+            src="logo-sign-vibes_2.jpg"
+            onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='logo-sign-vibes.jpg';}"
+            alt="SIGN VIBES EVENTS SPAIN"
+            class="w-full h-full object-contain scale-[1.22]"
+          />
+        </div>
+        <div>
+          <p class="font-display text-2xl tracking-wider text-foam">SIGN VIBES EVENTS SPAIN</p>
+          <p id="footer-event-line" class="text-xs text-foam/65">HALLOWEEN PARTY 2027 EN MALAGA · C. Atajate, 17, Málaga</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a
+          href="https://www.instagram.com/signvibes.spain"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-surface border border-neonOrange/50 hover:border-neonOrange hover:shadow-neonOrangeSoft text-xs font-bold tracking-wider text-foam transition group"
+        >
+          <svg class="w-5 h-5 text-neonOrange group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@signvibes.spain</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const EVENT_DATE = new Date('2027-10-30T18:00:00+02:00').getTime();
+    let currentLang = 'es';
+    let soldCount = 42;
+    let isUnder16 = false;
+    let isMinor16to17 = false;
+
+    const i18n = {
+      es: {
+        citySubtitle: 'EN MALAGA',
+        footerEvent: 'HALLOWEEN PARTY 2027 EN MALAGA · C. Atajate, 17, Málaga',
+        heroBadge: 'SIGN VIBES EVENTS SPAIN PRESENTA',
+        heroTagline: '12 horas de música, ambiente terrorífico, concurso de disfraces con premios en vuelos y entradas gratis en el corazón de Málaga.',
+        countdownTitle: 'CUENTA ATRÁS PARA EL INICIO · 30 OCTUBRE 2027 · 18:00H',
+        cdDays: 'Días',
+        cdHours: 'Horas',
+        cdMins: 'Minutos',
+        cdSecs: 'Segundos',
+        heroCtaPrimary: 'Conseguir Entrada Ahora',
+        heroCtaSecondary: 'Ver Concurso de Disfraces',
+        info1Title: 'FECHA Y HORARIO',
+        info1Desc: 'Desde el 30 de octubre de 2027 a las 18:00h hasta el 31 de octubre de 2027 a las 06:00h. Una noche completa sin descanso.',
+        info2Title: 'UBICACIÓN OFICIAL',
+        info2MapBtn: 'Abrir en Google Maps ↗',
+        info3Title: 'DRESS CODE Y ACCESO',
+        info3Desc: 'Disfraz obligatorio o caracterización temática de Halloween.',
+        contestBadge: 'PREMIOS OFICIALES',
+        contestTitle: 'CONCURSO MEJOR DISFRAZ',
+        contestSub: 'Participación incluida automáticamente con tu entrada. Sorprende al jurado y llévate uno de nuestros tres premios principales.',
+        prize1Rank: '1º PREMIO',
+        prize1Text: 'Vale de hasta 100€ máximo en vuelos, entrada gratis para el próximo evento de Sign Vibes Events Spain y mención destacada oficial como ganador del certamen.',
+        prize2Rank: '2º PREMIO',
+        prize2Text: 'Vale de hasta 50€ máximo en vuelos, entrada gratis para el próximo evento de Sign Vibes Events Spain y mención especial oficial en redes sociales.',
+        prize3Rank: '3º PREMIO',
+        prize3Text: 'Entrada gratis para el próximo evento de Sign Vibes Events Spain y mención especial oficial en nuestras plataformas.',
+        ticketsBadge: 'AFORO LIMITADO · 300 PERSONAS',
+        ticketsTitle: 'ENTRADAS POR TRAMOS',
+        ticketsSub: 'Todas las entradas incluyen 1 cubata gratis y participación directa en el Concurso de Disfraces. Los tramos se desbloquean secuencialmente al agotarse el anterior.',
+        simLabel: 'Entradas vendidas actualmente:',
+        simBtn1: 'Simular Tramo 1 Agotado',
+        simBtn2: 'Simular Tramo 2 Agotado',
+        simReset: 'Reset',
+        tier1Name: 'TRAMO 1 · PROMO',
+        tier1Cap: 'Entradas 1 a 99',
+        tier2Name: 'TRAMO 2 · GENERAL',
+        tier2Cap: 'Entradas 100 a 199',
+        tier3Name: 'TRAMO 3 · ÚLTIMAS',
+        tier3Cap: 'Entradas 200 a 300',
+        tierInclude1: '✓ Acceso completo (18:00h - 06:00h)',
+        tierInclude2: '✓ 1 cubata gratis incluido',
+        tierInclude3: '✓ Inscripción al Concurso de Disfraces',
+        statusAvailable: 'DISPONIBLE',
+        statusSoldOut: 'AGOTADO',
+        statusLocked: 'BLOQUEADO',
+        formTitle: 'RESERVA TU ENTRADA',
+        formSub: 'Tramo activo automático según disponibilidad real',
+        formActivePriceLabel: 'Precio activo',
+        labelName: 'Nombre y Apellidos *',
+        labelDni: 'DNI / NIE / Pasaporte *',
+        labelEmail: 'Correo Electrónico *',
+        labelDob: 'Fecha de Nacimiento *',
+        minorNotice: 'Asistente de 16 o 17 años: es obligatorio indicar el nombre y DNI/NIE del padre, madre o tutor legal y descargar la autorización oficial en PDF para presentarla firmada en puerta junto con copia del documento del tutor.',
+        btnDownloadPdf: '📄 Descargar Autorización PDF (Castellano)',
+        labelGuardianName: 'Nombre completo del Tutor *',
+        labelGuardianDni: 'DNI / NIE del Tutor *',
+        chkGuardianText: 'Confirmo que el tutor legal autoriza la asistencia y presentará su DNI/NIE junto a la autorización firmada en el acceso.',
+        btnSubmit: 'Generar Pase Digital y Código QR',
+        tkHolderLabel: 'Asistente:',
+        tkDniLabel: 'Documento:',
+        tkDateLabel: 'Fecha:',
+        tkPerkLabel: 'Incluye:',
+        tkPerkVal: '1 Cubata Gratis + Concurso',
+        qrPlaceholder: 'Completa el formulario para generar tu código QR único de acceso.',
+        ageBlocked: 'Acceso denegado: por normativa del evento, no está permitida la entrada a menores de 16 años.',
+        ageMinorOk: 'Edad verificada (16-17 años): requiere autorización firmada en PDF y documento del tutor legal.',
+        ageAdultOk: 'Edad verificada (18+ años): acceso directo habilitado.'
+      },
+      en: {
+        citySubtitle: 'IN MALAGA',
+        footerEvent: 'HALLOWEEN PARTY 2027 IN MALAGA · C. Atajate, 17, Málaga',
+        heroBadge: 'SIGN VIBES EVENTS SPAIN PRESENTS',
+        heroTagline: '12 hours of music, spooky atmosphere, costume contest with flight vouchers and free tickets in the heart of Málaga.',
+        countdownTitle: 'COUNTDOWN TO KICKOFF · OCTOBER 30, 2027 · 18:00H',
+        cdDays: 'Days',
+        cdHours: 'Hours',
+        cdMins: 'Minutes',
+        cdSecs: 'Seconds',
+        heroCtaPrimary: 'Get Your Ticket Now',
+        heroCtaSecondary: 'View Costume Contest',
+        info1Title: 'DATE & SCHEDULE',
+        info1Desc: 'From October 30, 2027 at 18:00h until October 31, 2027 at 06:00h. A full non-stop Halloween night.',
+        info2Title: 'OFFICIAL VENUE',
+        info2MapBtn: 'Open in Google Maps ↗',
+        info3Title: 'DRESS CODE & ACCESS',
+        info3Desc: 'Halloween costume or themed makeup required.',
+        contestBadge: 'OFFICIAL PRIZES',
+        contestTitle: 'BEST COSTUME CONTEST',
+        contestSub: 'Entry automatically included with your ticket. Impress the jury and win one of our three main prizes.',
+        prize1Rank: '1ST PRIZE',
+        prize1Text: 'Flight voucher up to 100€ maximum, free ticket for the next Sign Vibes Events Spain party, and official featured mention as contest winner.',
+        prize2Rank: '2ND PRIZE',
+        prize2Text: 'Flight voucher up to 50€ maximum, free ticket for the next Sign Vibes Events Spain party, and official special mention on social media.',
+        prize3Rank: '3RD PRIZE',
+        prize3Text: 'Free ticket for the next Sign Vibes Events Spain party and official special mention across our platforms.',
+        ticketsBadge: 'LIMITED CAPACITY · 300 GUESTS',
+        ticketsTitle: 'TIERED TICKETS',
+        ticketsSub: 'All tickets include 1 free mixed drink and automatic entry into the Costume Contest. Tiers unlock sequentially once the previous tier sells out.',
+        simLabel: 'Tickets currently sold:',
+        simBtn1: 'Simulate Tier 1 Sold Out',
+        simBtn2: 'Simulate Tier 2 Sold Out',
+        simReset: 'Reset',
+        tier1Name: 'TIER 1 · PROMO',
+        tier1Cap: 'Tickets 1 to 99',
+        tier2Name: 'TIER 2 · GENERAL',
+        tier2Cap: 'Tickets 100 to 199',
+        tier3Name: 'TIER 3 · FINAL RELEASE',
+        tier3Cap: 'Tickets 200 to 300',
+        tierInclude1: '✓ Full access (18:00h - 06:00h)',
+        tierInclude2: '✓ 1 free mixed drink included',
+        tierInclude3: '✓ Costume Contest entry included',
+        statusAvailable: 'AVAILABLE',
+        statusSoldOut: 'SOLD OUT',
+        statusLocked: 'LOCKED',
+        formTitle: 'BOOK YOUR TICKET',
+        formSub: 'Active tier updates automatically based on live capacity',
+        formActivePriceLabel: 'Active price',
+        labelName: 'Full Name *',
+        labelDni: 'ID / NIE / Passport *',
+        labelEmail: 'Email Address *',
+        labelDob: 'Date of Birth *',
+        minorNotice: 'Attendee aged 16 or 17: parent or legal guardian full name and ID/NIE are mandatory, and you must download the official PDF authorization to present signed at the door along with a copy of the guardian ID.',
+        btnDownloadPdf: '📄 Download Parental Consent PDF (English)',
+        labelGuardianName: 'Guardian Full Name *',
+        labelGuardianDni: 'Guardian ID / NIE *',
+        chkGuardianText: 'I confirm that the legal guardian authorizes attendance and will provide their ID/NIE along with signed consent at entry.',
+        btnSubmit: 'Generate Digital Pass & QR Code',
+        tkHolderLabel: 'Attendee:',
+        tkDniLabel: 'Document:',
+        tkDateLabel: 'Date:',
+        tkPerkLabel: 'Includes:',
+        tkPerkVal: '1 Free Drink + Contest',
+        qrPlaceholder: 'Fill out the form to generate your unique access QR code.',
+        ageBlocked: 'Access denied: per event regulations, entry is strictly prohibited for guests under 16 years old.',
+        ageMinorOk: 'Age verified (16-17 years old): requires signed PDF parental consent and guardian ID.',
+        ageAdultOk: 'Age verified (18+ years old): direct access enabled.'
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const dict = i18n[lang];
+
+      const btnEs = document.getElementById('btn-lang-es');
+      const btnEn = document.getElementById('btn-lang-en');
+      if (lang === 'es') {
+        btnEs.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 lang-pill-active';
+        btnEn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm tracking-wider uppercase text-foam/80 hover:text-foam transition-all duration-300';
+        document.title = 'HALLOWEEN PARTY 2027 EN MALAGA — SIGN VIBES EVENTS SPAIN';
+      } else {
+        btnEn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 lang-pill-active';
+        btnEs.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm tracking-wider uppercase text-foam/80 hover:text-foam transition-all duration-300';
+        document.title = 'HALLOWEEN PARTY 2027 IN MALAGA — SIGN VIBES EVENTS SPAIN';
+      }
+
+      document.getElementById('hero-city-subtitle').textContent = dict.citySubtitle;
+      document.getElementById('ticket-city-label').textContent = dict.citySubtitle;
+      document.getElementById('footer-event-line').textContent = dict.footerEvent;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      updateTiersUI();
+      if (document.getElementById('inp-dob').value) evaluateAge();
+    }
+
+    function downloadParentalPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+      const minorName = document.getElementById('inp-name')?.value.trim() || '________________________________________';
+      const minorDni = document.getElementById('inp-dni')?.value.trim().toUpperCase() || '____________________';
+      const minorDob = document.getElementById('inp-dob')?.value || '____ / ____ / ________';
+      const guardianName = document.getElementById('inp-guardian-name')?.value.trim() || '________________________________________';
+      const guardianDni = document.getElementById('inp-guardian-dni')?.value.trim().toUpperCase() || '____________________';
+
+      // Cabecera oscura con acento neón naranja
+      doc.setFillColor(18, 18, 18);
+      doc.rect(0, 0, 210, 34, 'F');
+      doc.setFillColor(255, 85, 0);
+      doc.rect(0, 34, 210, 2, 'F');
+
+      doc.setTextColor(255, 248, 231);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(17);
+      doc.text('SIGN VIBES EVENTS SPAIN', 18, 15);
+
+      doc.setTextColor(255, 85, 0);
+      doc.setFontSize(11);
+      if (currentLang === 'es') {
+        doc.text('HALLOWEEN PARTY 2027 EN MALAGA · AUTORIZACIÓN DE MENORES (16 - 17 AÑOS)', 18, 25);
+      } else {
+        doc.text('HALLOWEEN PARTY 2027 IN MALAGA · PARENTAL / GUARDIAN CONSENT (AGES 16 - 17)', 18, 25);
+      }
+
+      doc.setTextColor(30, 30, 30);
+      doc.setFontSize(10.5);
+
+      if (currentLang === 'es') {
+        doc.setFont('helvetica', 'bold');
+        doc.text('1. DATOS DEL PADRE, MADRE O TUTOR LEGAL', 18, 48);
+        doc.setFont('helvetica', 'normal');
+        doc.text(`Nombre y Apellidos:  ${guardianName}`, 18, 56);
+        doc.text(`DNI / NIE / Pasaporte:  ${guardianDni}`, 18, 64);
+        doc.text('Teléfono de contacto de emergencia:  ____________________________________', 18, 72);
+
+        doc.setFont('helvetica', 'bold');
+        doc.text('2. DATOS DEL MENOR ASISTENTE (16 O 17 AÑOS)', 18, 86);
+        doc.setFont('helvetica', 'normal');
+        doc.text(`Nombre y Apellidos del menor:  ${minorName}`, 18, 94);
+        doc.text(`DNI / NIE / Pasaporte del menor:  ${minorDni}`, 18, 102);
+        doc.text(`Fecha de nacimiento:  ${minorDob}`, 18, 110);
+
+        doc.setFont('helvetica', 'bold');
+        doc.text('3. DECLARACIÓN Y AUTORIZACIÓN DE ACCESO AL EVENTO', 18, 124);
+        doc.setFont('helvetica', 'normal');
+        const bodyEs = [
+          'En calidad de padre, madre o tutor/a legal del menor arriba identificado, AUTORIZO expresamente su asistencia al evento "HALLOWEEN PARTY 2027 EN MALAGA", organizado por SIGN VIBES EVENTS SPAIN, que se celebrará desde el 30 de octubre de 2027 a las 18:00h hasta el 31 de octubre de 2027 a las 06:00h en C. Atajate, 17, Cruz de Humilladero, 29006 Málaga.',
+          '',
+          'Declaro conocer y aceptar las normas de acceso del recinto y de la organización, comprometiéndome a que el menor presente en la entrada este documento debidamente firmado junto con su DNI/NIE original y una fotocopia o imagen legible del DNI/NIE/Pasaporte del padre, madre o tutor legal firmante.',
+          '',
+          'Asimismo, manifiesto conocer la prohibición legal de suministro y consumo de bebidas alcohólicas y tabaco a menores de 18 años conforme a la legislación vigente en España.'
+        ];
+        const linesEs = doc.splitTextToSize(bodyEs.join('\n'), 174);
+        doc.text(linesEs, 18, 132);
+
+        doc.text('En Málaga, a _____ de ______________________ de 2027.', 18, 212);
+
+        doc.setDrawColor(120, 120, 120);
+        doc.rect(18, 224, 82, 34);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.text('FIRMA DEL PADRE / MADRE / TUTOR LEGAL', 22, 231);
+        doc.setFont('helvetica', 'normal');
+        doc.text(`DNI/NIE: ${guardianDni}`, 22, 253);
+
+        doc.rect(110, 224, 82, 34);
+        doc.setFont('helvetica', 'bold');
+        doc.text('CONTROL DE ACCESO · ORGANIZACIÓN', 114, 231);
+        doc.setFont('helvetica', 'normal');
+        doc.text('SIGN VIBES EVENTS SPAIN', 114, 238);
+        doc.text('Verificación de identidad en puerta', 114, 253);
+
+        doc.save('Autorizacion_Menores_Halloween_2027_Malaga_ES.pdf');
+      } else {
+        doc.setFont('helvetica', 'bold');
+        doc.text('1. PARENT OR LEGAL GUARDIAN DETAILS', 18, 48);
+        doc.setFont('helvetica', 'normal');
+        doc.text(`Full Name:  ${guardianName}`, 18, 56);
+        doc.text(`ID / NIE / Passport Number:  ${guardianDni}`, 18, 64);
+        doc.text('Emergency Contact Phone:  _____________________________________________', 18, 72);
+
+        doc.setFont('helvetica', 'bold');
+        doc.text('2. MINOR ATTENDEE DETAILS (AGED 16 OR 17)', 18, 86);
+        doc.setFont('helvetica', 'normal');
+        doc.text(`Minor Full Name:  ${minorName}`, 18, 94);
+        doc.text(`Minor ID / NIE / Passport:  ${minorDni}`, 18, 102);
+        doc.text(`Date of Birth:  ${minorDob}`, 18, 110);
+
+        doc.setFont('helvetica', 'bold');
+        doc.text('3. EVENT ENTRY AUTHORIZATION STATEMENT', 18, 124);
+        doc.setFont('helvetica', 'normal');
+        const bodyEn = [
+          'As parent or legal guardian of the minor identified above, I expressly AUTHORIZE their attendance at the event "HALLOWEEN PARTY 2027 IN MALAGA", organized by SIGN VIBES EVENTS SPAIN, taking place from October 30, 2027 at 18:00h until October 31, 2027 at 06:00h at C. Atajate, 17, Cruz de Humilladero, 29006 Málaga, Spain.',
+          '',
+          'I confirm that I understand and accept the venue and organizer entry rules, and I undertake that the minor will present this signed authorization form at the entrance together with their original ID/NIE/Passport and a clear copy of the signing parent or legal guardian ID/NIE/Passport.',
+          '',
+          'I also acknowledge the strict legal prohibition on the sale, supply, and consumption of alcoholic beverages and tobacco to anyone under 18 years of age under Spanish law.'
+        ];
+        const linesEn = doc.splitTextToSize(bodyEn.join('\n'), 174);
+        doc.text(linesEn, 18, 132);
+
+        doc.text('Signed in Málaga, on _____ ______________________ 2027.', 18, 212);
+
+        doc.setDrawColor(120, 120, 120);
+        doc.rect(18, 224, 82, 34);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.text('PARENT / LEGAL GUARDIAN SIGNATURE', 22, 231);
+        doc.setFont('helvetica', 'normal');
+        doc.text(`ID/NIE: ${guardianDni}`, 22, 253);
+
+        doc.rect(110, 224, 82, 34);
+        doc.setFont('helvetica', 'bold');
+        doc.text('DOOR ACCESS CONTROL · ORGANIZER', 114, 231);
+        doc.setFont('helvetica', 'normal');
+        doc.text('SIGN VIBES EVENTS SPAIN', 114, 238);
+        doc.text('Identity verification at entrance', 114, 253);
+
+        doc.save('Parental_Consent_Halloween_2027_Malaga_EN.pdf');
+      }
+    }
+
+    function getActiveTier() {
+      if (soldCount < 99) return { tier: 1, price: 30 };
+      if (soldCount < 199) return { tier: 2, price: 35 };
+      return { tier: 3, price: 40 };
+    }
+
+    function simulateSales(count) {
+      soldCount = count;
+      document.getElementById('sold-count').textContent = soldCount;
+      updateTiersUI();
+    }
+
+    function updateTiersUI() {
+      const dict = i18n[currentLang];
+      const active = getActiveTier();
+      document.getElementById('active-price-badge').textContent = active.price + '€';
+      document.getElementById('ticket-tier-pill').textContent = active.price + '€';
+
+      for (let t = 1; t <= 3; t++) {
+        const card = document.getElementById(`tier-card-${t}`);
+        const status = document.getElementById(`tier-status-${t}`);
+        if (t < active.tier) {
+          card.className = 'rounded-2xl p-6 border border-white/10 bg-surface/50 opacity-50 transition';
+          status.textContent = dict.statusSoldOut;
+          status.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-red-500/20 text-red-400';
+        } else if (t === active.tier) {
+          card.className = 'rounded-2xl p-6 border-2 border-neonOrange bg-surface shadow-neonOrange transition';
+          status.textContent = dict.statusAvailable;
+          status.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-neonOrange text-charcoal';
+        } else {
+          card.className = 'rounded-2xl p-6 border border-white/10 bg-surface/60 opacity-65 transition';
+          status.textContent = dict.statusLocked;
+          status.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-white/10 text-foam/70';
+        }
+      }
+    }
+
+    function calculateAgeAtEvent(dobString) {
+      const dob = new Date(dobString);
+      const eventDay = new Date('2027-10-30');
+      let age = eventDay.getFullYear() - dob.getFullYear();
+      const m = eventDay.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && eventDay.getDate() < dob.getDate())) {
+        age--;
+      }
+      return age;
+    }
+
+    function evaluateAge() {
+      const dobVal = document.getElementById('inp-dob').value;
+      const feedback = document.getElementById('age-feedback');
+      const minorBox = document.getElementById('minor-guardian-box');
+      const submitBtn = document.getElementById('btn-submit-ticket');
+      const dict = i18n[currentLang];
+
+      if (!dobVal) {
+        feedback.classList.add('hidden');
+        minorBox.classList.add('hidden');
+        return;
+      }
+
+      const age = calculateAgeAtEvent(dobVal);
+      feedback.classList.remove('hidden');
+
+      if (age < 16) {
+        isUnder16 = true;
+        isMinor16to17 = false;
+        feedback.className = 'rounded-xl p-4 text-xs leading-relaxed bg-red-500/15 border border-red-500/50 text-red-300 font-semibold';
+        feedback.textContent = dict.ageBlocked;
+        minorBox.classList.add('hidden');
+        submitBtn.disabled = true;
+      } else if (age < 18) {
+        isUnder16 = false;
+        isMinor16to17 = true;
+        feedback.className = 'rounded-xl p-4 text-xs leading-relaxed bg-neonOrange/15 border border-neonOrange/60 text-foam font-medium';
+        feedback.textContent = dict.ageMinorOk;
+        minorBox.classList.remove('hidden');
+        document.getElementById('inp-guardian-name').required = true;
+        document.getElementById('inp-guardian-dni').required = true;
+        document.getElementById('chk-guardian').required = true;
+        submitBtn.disabled = false;
+      } else {
+        isUnder16 = false;
+        isMinor16to17 = false;
+        feedback.className = 'rounded-xl p-4 text-xs leading-relaxed bg-emerald-500/15 border border-emerald-500/50 text-emerald-300 font-medium';
+        feedback.textContent = dict.ageAdultOk;
+        minorBox.classList.add('hidden');
+        document.getElementById('inp-guardian-name').required = false;
+        document.getElementById('inp-guardian-dni').required = false;
+        document.getElementById('chk-guardian').required = false;
+        submitBtn.disabled = false;
+      }
+    }
+
+    function handleTicketSubmit(e) {
+      e.preventDefault();
+      if (isUnder16) return;
+
+      const name = document.getElementById('inp-name').value.trim();
+      const dni = document.getElementById('inp-dni').value.trim().toUpperCase();
+      const email = document.getElementById('inp-email').value.trim();
+      const active = getActiveTier();
+      const ticketCode = `SV-2027-MLG-T${active.tier}-${Math.floor(100000 + Math.random() * 900000)}`;
+
+      document.getElementById('tk-holder').textContent = name;
+      document.getElementById('tk-dni').textContent = dni;
+      document.getElementById('tk-code-id').textContent = ticketCode;
+
+      const qrContainer = document.getElementById('qrcode-container');
+      qrContainer.innerHTML = '';
+      document.getElementById('qr-placeholder-text').classList.add('hidden');
+
+      const qrPayload = JSON.stringify({
+        event: 'HALLOWEEN PARTY 2027 MALAGA',
+        org: 'SIGN VIBES EVENTS SPAIN',
+        code: ticketCode,
+        holder: name,
+        dni: dni,
+        email: email,
+        tier: active.tier,
+        price: active.price + 'EUR',
+        minor: isMinor16to17
+      });
+
+      new QRCode(qrContainer, {
+        text: qrPayload,
+        width: 156,
+        height: 156,
+        colorDark: '#FFF8E7',
+        colorLight: '#121212',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, EVENT_DATE - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+    updateTiersUI();
+  </script>
+</body>
+</html>
